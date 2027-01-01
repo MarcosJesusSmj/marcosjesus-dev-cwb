@@ -284,41 +284,51 @@
         box-shadow: 0 0 16px var(--accent-glow);
       }
 
-      /* === SCROLL CINEMA (Atos 1, 3 e 4, vídeo real) === */
-      .scroll-cinema {
-        position: relative;
-        height: 300vh; /* 3 vídeos x 100vh cada */
-        z-index: 1;
-      }
-      .scroll-cinema-sticky {
-        position: sticky;
-        top: 0;
-        height: 100vh;
-        overflow: hidden;
-        background: var(--bg);
-      }
-      .cinema-video {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        max-width: 90vw;
-        max-height: 85vh;
-        width: auto;
-        height: auto;
-        border-radius: var(--radius);
-        box-shadow: 0 0 60px rgba(0, 229, 255, 0.15);
-        opacity: 0;
-        transition: opacity 0.5s ease;
-        pointer-events: none;
-      }
-      .cinema-video.active {
-        opacity: 1;
-      }
+      /* === VITRINE ANIMADA (logo, celular e notebook feitos em código) === */
+      .vitrine { position: relative; z-index: 1; height: 520vh; }
+      .vit-palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: radial-gradient(60% 55% at 50% 48%, #0a1a33 0%, var(--bg) 72%); }
+      .vit-cena { position: absolute; inset: 72px 0 54px; display: flex; align-items: center; justify-content: center; gap: clamp(28px, 7vw, 120px); padding: 20px clamp(20px, 6vw, 90px); opacity: 0; visibility: hidden; transition: opacity 0.45s ease, visibility 0.45s; }
+      .vit-cena.ativa { opacity: 1; visibility: visible; }
+      .vit-logo { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .vit-legenda { width: min(390px, 100%); position: relative; min-height: 230px; }
+      .vit-rotulo { font-family: "JetBrains Mono", monospace; font-size: 0.85rem; color: var(--accent); margin-bottom: 14px; }
+      .vit-item { position: absolute; inset: 36px 0 auto; opacity: 0; transform: translateY(14px); transition: opacity 0.35s, transform 0.35s; }
+      .vit-item.ativa { opacity: 1; transform: none; }
+      .vit-item h3 { font-size: clamp(1.9rem, 3.4vw, 3.1rem); line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 12px; }
+      .vit-item p { color: #c5cff0; font-size: 1.08rem; line-height: 1.55; }
+      .vit-pontos { position: absolute; left: 0; bottom: 0; display: flex; gap: 8px; }
+      .vit-pontos i { width: 22px; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.18); transition: background 0.3s; }
+      .vit-pontos i.ativa { background: var(--accent); }
+      /* Celular */
+      .cel { perspective: 1400px; flex: none; }
+      .cel-corpo { position: relative; height: min(64vh, 560px); aspect-ratio: 9 / 18.6; border-radius: 42px; padding: 9px; background: linear-gradient(135deg, #4a5670, #151b29 30%, #0c111c 70%, #3b465e); box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6); will-change: transform; }
+      .cel-tela { position: relative; height: 100%; border-radius: 34px; overflow: hidden; background: #05070e; }
+      .cel-tela::before { content: ""; position: absolute; z-index: 3; top: 11px; left: 50%; width: 11px; height: 11px; margin-left: -5px; border-radius: 50%; background: #000; box-shadow: 0 0 0 2px #1a2233; }
+      .cel-tela::after { content: ""; position: absolute; z-index: 3; inset: 0; background: linear-gradient(115deg, rgba(255, 255, 255, 0.13), transparent 32%); pointer-events: none; }
+      .cel-app { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; opacity: 0; transform: scale(0.94); transition: opacity 0.4s, transform 0.4s; background: radial-gradient(90% 55% at 50% 42%, var(--cor), #05070e 85%); }
+      .cel-app.ativa { opacity: 1; transform: none; }
+      .cel-app img { width: 54%; border-radius: 24%; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55); }
+      .cel-app b { font-size: clamp(0.95rem, 2.1vh, 1.2rem); }
+      /* Notebook */
+      .note { flex: none; width: min(56vw, 720px, 96vh); }
+      .note-tampa { border-radius: 16px 16px 0 0; padding: 11px 11px 13px; background: #10151f; border: 1px solid #3a455c; border-bottom: 0; }
+      .note-tela { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 6px; background: #05070e; }
+      .note-tela img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: translateX(100%); transition: transform 0.6s cubic-bezier(0.6, 0, 0.2, 1); }
+      .note-tela img.ativa { transform: none; }
+      .note-tela img.passou { transform: translateX(-100%); }
+      .note-base { position: relative; height: 15px; margin: 0 -6.5%; border-radius: 3px 3px 14px 14px; background: linear-gradient(#66728c, #2a3346 45%, #151b28); box-shadow: 0 30px 50px rgba(0, 0, 0, 0.55); }
+      .note-base::before { content: ""; position: absolute; left: 50%; top: 0; width: 15%; height: 6px; transform: translateX(-50%); border-radius: 0 0 8px 8px; background: #1a2130; }
       @media (max-width: 860px) {
-        .scroll-cinema {
-          height: 240vh;
-        }
+        .vitrine { height: 430vh; }
+        .vit-cena { flex-direction: column; gap: 26px; }
+        .vit-legenda { text-align: center; min-height: 190px; flex: none; }
+        .vit-pontos { left: 50%; transform: translateX(-50%); }
+        .cel-corpo { height: min(50vh, 440px); border-radius: 34px; }
+        .cel-tela { border-radius: 27px; }
+        .note { width: 84vw; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .vit-cena, .vit-item, .cel-app, .note-tela img { transition: none; }
       }
 
       /* === HERO SECTION === */
@@ -1183,36 +1193,44 @@
       </div>
     </div>
 
-    <!-- ===== SCROLL CINEMA (Atos 1, 3 e 4, vídeo real) ===== -->
-    <section class="scroll-cinema" id="scrollCinema">
-      <div class="scroll-cinema-sticky">
-        <video
-          class="cinema-video active"
-          data-act="1"
-          src="/public/hero-videos/ato1.mp4"
-          preload="none"
-          muted
-          loop
-          playsinline
-        ></video>
-        <video
-          class="cinema-video"
-          data-act="3"
-          src="/public/hero-videos/ato3.mp4"
-          preload="none"
-          muted
-          loop
-          playsinline
-        ></video>
-        <video
-          class="cinema-video"
-          data-act="4"
-          src="/public/hero-videos/ato4.mp4"
-          preload="none"
-          muted
-          loop
-          playsinline
-        ></video>
+    <!-- ===== VITRINE ANIMADA: logo, apps e sites ===== -->
+    <section class="vitrine" id="vitrine" aria-label="Apps e sites de Marcos Jesus">
+      <div class="vit-palco">
+        <div class="vit-cena ativa">
+          <canvas class="vit-logo" role="img" aria-label="Logo Marcos Jesus Dev CwB formado por pontos de luz"></canvas>
+        </div>
+        <div class="vit-cena">
+          <div class="cel"><div class="cel-corpo"><div class="cel-tela">
+            <div class="cel-app ativa" style="--cor: #4a2a10"><img src="/public/icon-beyondwords.png" alt="" /><b>Beyond Words Pro</b></div>
+            <div class="cel-app" style="--cor: #3c1670"><img src="/public/icon-brainpower.png" alt="" /><b>Brain Power Pro</b></div>
+            <div class="cel-app" style="--cor: #0d4a22"><img src="/public/icon-puffcount.png" alt="" /><b>Puff Count BR Pro</b></div>
+            <div class="cel-app" style="--cor: #14452c"><img src="/public/icon-moneypix.png" alt="" /><b>MoneyPix</b></div>
+            <div class="cel-app" style="--cor: #54330f"><img src="/public/icon-moneyguardzy.png" alt="" /><b>MoneyGuardZy</b></div>
+          </div></div></div>
+          <div class="vit-legenda">
+            <p class="vit-rotulo">// na play store</p>
+            <div class="vit-item ativa"><h3>Beyond Words Pro</h3><p>Mais de 150 sinais de linguagem corporal, em 5 idiomas.</p></div>
+            <div class="vit-item"><h3>Brain Power Pro</h3><p>Testes cognitivos, ilusões visuais e exercícios de neurociência.</p></div>
+            <div class="vit-item"><h3>Puff Count BR Pro</h3><p>Controle de hábitos com alertas, economia diária e progresso.</p></div>
+            <div class="vit-item"><h3>MoneyPix</h3><p>Receitas, despesas e fluxo de caixa, com privacidade offline.</p></div>
+            <div class="vit-item"><h3>MoneyGuardZy</h3><p>Metas, categorias e proteção do orçamento.</p></div>
+            <div class="vit-pontos" aria-hidden="true"><i class="ativa"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+          </div>
+        </div>
+        <div class="vit-cena">
+          <div class="note"><div class="note-tampa"><div class="note-tela">
+            <img class="ativa" src="/public/tela-quitanda.webp" alt="Tela do projeto Quitanda da Família" />
+            <img class="" src="/public/tela-tsj.webp" alt="Tela do projeto Teacher Stella Jesus" />
+            <img class="" src="/public/tela-vipsoundcar.webp" alt="Tela do projeto Vip Sound Car" />
+          </div></div><div class="note-base"></div></div>
+          <div class="vit-legenda">
+            <p class="vit-rotulo">// na web</p>
+            <div class="vit-item ativa"><h3>Quitanda da Família</h3><p>Catálogo com mais de 6 mil itens e pedido pelo WhatsApp.</p></div>
+            <div class="vit-item"><h3>Teacher Stella Jesus</h3><p>Ensino de inglês com venda de livros digitais.</p></div>
+            <div class="vit-item"><h3>Vip Sound Car</h3><p>Landing page automotiva voltada para orçamentos.</p></div>
+            <div class="vit-pontos" aria-hidden="true"><i class="ativa"></i><i class=""></i><i class=""></i></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1466,7 +1484,7 @@
             </div>
           </div>
           <p class="app-desc">
-            Catálogo dinâmico de mais de 5.400 itens com pedido automatizado via
+            Catálogo dinâmico de mais de 6 mil itens com pedido automatizado via
             WhatsApp e banco em nuvem.
           </p>
           <a
@@ -2166,39 +2184,162 @@
 
     <script>
       (function () {
-        const cinema = document.getElementById("scrollCinema");
-        const videos = Array.from(document.querySelectorAll(".cinema-video"));
-        const TOTAL_ATOS = videos.length;
+        // VITRINE: a rolagem da página comanda as três cenas
+        const sec = document.getElementById("vitrine");
+        const cenas = [...sec.querySelectorAll(".vit-cena")];
+        const cel = sec.querySelector(".cel-corpo");
+        const telas = [...sec.querySelectorAll(".note-tela img")];
+        const LIMITES = [0, 0.24, 0.66, 1]; // onde começa cada cena
+        const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let t = 0, junta = 0, cena = 0, visivel = false, rodando = false;
 
-        // Os vídeos só carregam quando o visitante chega perto deles (abertura mais rápida)
-        new IntersectionObserver(
-          (entradas) => {
-            const perto = entradas[0].isIntersecting;
-            videos.forEach((v) => (perto ? v.play().catch(() => {}) : v.pause()));
-          },
-          { rootMargin: "600px 0px" },
-        ).observe(cinema);
-
-        function onScroll() {
-          const rect = cinema.getBoundingClientRect();
-          const cinemaHeight = cinema.offsetHeight - window.innerHeight;
-          if (cinemaHeight <= 0) return;
-
-          let progress = -rect.top / cinemaHeight;
-          progress = Math.min(Math.max(progress, 0), 1);
-
-          let activeAct = Math.floor(progress * TOTAL_ATOS);
-          if (activeAct >= TOTAL_ATOS) activeAct = TOTAL_ATOS - 1;
-
-          videos.forEach((v, i) => {
-            v.classList.toggle("active", i === activeAct);
-          });
+        function marca(lista, n) {
+          lista.forEach((e, i) => e.classList.toggle("ativa", i === n));
         }
+        function aoRolar() {
+          const r = sec.getBoundingClientRect();
+          const p = Math.min(Math.max(-r.top / (sec.offsetHeight - innerHeight), 0), 0.9999);
+          cena = p < LIMITES[1] ? 0 : p < LIMITES[2] ? 1 : 2;
+          t = (p - LIMITES[cena]) / (LIMITES[cena + 1] - LIMITES[cena]);
+          // o logo começa a se juntar já quando a seção vai entrando na tela
+          const fim1 = LIMITES[1] * (sec.offsetHeight - innerHeight) * 0.6;
+          junta = Math.min(Math.max((innerHeight * 0.8 - r.top) / (innerHeight * 0.8 + fim1), 0), 1);
+          marca(cenas, cena);
+          if (cena > 0) {
+            const itens = cenas[cena].querySelectorAll(".vit-item");
+            const n = Math.floor(t * itens.length);
+            marca(itens, n);
+            marca(cenas[cena].querySelectorAll(".vit-pontos i"), n);
+            if (cena === 1) {
+              marca(cenas[1].querySelectorAll(".cel-app"), n);
+              // gira de leve a cada aplicativo e volta de frente no meio
+              const f = t * itens.length - n;
+              if (!calmo) cel.style.transform = `rotateY(${(0.5 - f) * 44}deg) rotateX(3deg)`;
+            } else {
+              telas.forEach((e, i) => {
+                e.classList.toggle("ativa", i === n);
+                e.classList.toggle("passou", i < n);
+              });
+            }
+          }
+        }
+        addEventListener("scroll", aoRolar, { passive: true });
+        addEventListener("resize", () => { mede(); aoRolar(); });
 
-        window.addEventListener("scroll", onScroll, { passive: true });
-        window.addEventListener("resize", onScroll);
-        window.addEventListener("load", onScroll);
-        onScroll();
+        // ----- Logo formado por pontos de luz -----
+        const cv = sec.querySelector(".vit-logo");
+        const cx = cv.getContext("2d");
+        let liso = null, pontos = [], L = 0, A = 0, esc = 1;
+        function mede() {
+          const d = Math.min(devicePixelRatio || 1, 2);
+          L = cv.clientWidth; A = cv.clientHeight;
+          cv.width = L * d; cv.height = A * d;
+          cx.setTransform(d, 0, 0, d, 0, 0);
+          esc = Math.min((L * 0.92) / 320, (A * 0.88) / 345, 2);
+        }
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement("canvas");
+          c.width = c.height = 512;
+          const g = c.getContext("2d", { willReadFrequently: true });
+          g.drawImage(img, 0, 0, 512, 512);
+          const px = g.getImageData(0, 0, 512, 512).data;
+          // versão lisa do logo: tira o fundo e os circuitos, guarda letras e brilho
+          const dados = g.getImageData(0, 0, 512, 512), v = dados.data;
+          for (let y = 0; y < 512; y++)
+            for (let x = 0; x < 512; x++) {
+              const i = (y * 512 + x) * 4;
+              const m = Math.max(v[i], v[i + 1], v[i + 2]);
+              const letras = y < 376;
+              const d = letras ? Math.min(x - 122, (y < 166 ? 346 : 396) - x, y - 88) : Math.min(x - 88, 424 - x, 436 - y);
+              const a = letras ? (m - 24) / 60 : (m - 46) / 90;
+              const op = Math.max(0, Math.min(1, a)) * Math.max(0, Math.min(1, d / 10));
+              v[i + 3] = op * 255;
+            }
+          liso = document.createElement("canvas");
+          liso.width = liso.height = 512;
+          liso.getContext("2d").putImageData(dados, 0, 0);
+          const achados = [];
+          for (let y = 95; y < 434; y += 2)
+            for (let x = 92; x < 420; x += 2) {
+              const i = (y * 512 + x) * 4;
+              if (Math.max(px[i], px[i + 1], px[i + 2]) > 105)
+                achados.push([x, y, px[i], px[i + 1], px[i + 2]]);
+            }
+          const max = innerWidth < 860 ? 4200 : 9000;
+          const passo = Math.max(1, achados.length / max);
+          for (let k = 0; k < achados.length; k += passo) {
+            const [x, y, r, gg, b] = achados[Math.floor(k)];
+            const ang = Math.random() * 6.283, raio = Math.sqrt(Math.random()) * 0.85; // espalha por igual, sem buraco no meio
+            pontos.push({ x: x - 256, y: y - 264, a: Math.cos(ang) * raio, b: Math.sin(ang) * raio,
+              fase: Math.random() * 6.283, atraso: Math.random() * 0.35,
+              selo: Math.random() < 0.13 ? Math.floor(Math.random() * selos.length) : -1,
+              alt: 13 + Math.random() * 17,
+              cor: `rgb(${Math.min(255, r + 25)},${Math.min(255, gg + 25)},${Math.min(255, b + 25)})` });
+          }
+          mede(); liga();
+        };
+        img.src = "/public/logo-mj.png";
+
+        // Pedacinhos de código que voam e viram o logo (desenhados uma vez e reaproveitados)
+        const SINAIS = ["{ }", "</>", "0", "1", ";", "( )", "=>", "[ ]", "if", "01", "const", "#", "&&", "fn"];
+        const CORES = ["#00e5ff", "#5b9bff", "#dff6ff"];
+        const selos = [];
+        CORES.forEach((cor) => SINAIS.forEach((txt) => {
+          const c = document.createElement("canvas");
+          const g = c.getContext("2d");
+          const fonte = '700 30px "JetBrains Mono", Consolas, monospace';
+          g.font = fonte;
+          c.width = Math.ceil(g.measureText(txt).width) + 8; c.height = 42;
+          g.font = fonte; g.fillStyle = cor; g.textBaseline = "middle";
+          g.fillText(txt, 4, 22);
+          selos.push(c);
+        }));
+
+        function desenha(ms) {
+          cx.clearRect(0, 0, L, A);
+          const tam = Math.max(1.5, esc * 1.75);
+          // no fim, os pontos se fundem no logo liso
+          let fim = calmo ? 1 : Math.min(Math.max((junta - 0.84) / 0.16, 0), 1);
+          fim = fim * fim * (3 - 2 * fim);
+          if (fim > 0 && liso) {
+            cx.globalAlpha = fim;
+            cx.imageSmoothingQuality = "high";
+            cx.drawImage(liso, L / 2 - 256 * esc, A / 2 - 264 * esc, 512 * esc, 512 * esc);
+          }
+          if (fim === 1) return;
+          for (const q of pontos) {
+            let e = calmo ? 1 : Math.min(Math.max((junta - q.atraso) / 0.65, 0), 1);
+            e = e * e * (3 - 2 * e);
+            const s = (1 - e) * 14 + 0.5;
+            const x = L / 2 + (q.a * L * 0.62) * (1 - e) + q.x * esc * e + Math.sin(ms / 900 + q.fase) * s;
+            const y = A / 2 + (q.b * A * 0.62) * (1 - e) + q.y * esc * e + Math.cos(ms / 1100 + q.fase) * s;
+            if (q.selo >= 0 && e < 0.97) {
+              // ainda voando: é código; ao chegar, encolhe e vira ponto do logo
+              const c = selos[q.selo];
+              const a2 = q.alt * (1 - e * 0.5) * (L < 860 ? 0.85 : 1.15);
+              cx.globalAlpha = Math.min(1, (1 - e) * 2.4);
+              cx.drawImage(c, x - (a2 * c.width) / c.height / 2, y - a2 / 2, (a2 * c.width) / c.height, a2);
+            }
+            cx.globalAlpha = (q.selo >= 0 ? e * e : 0.12 + 0.88 * e * e) * (1 - fim);
+            cx.fillStyle = q.cor;
+            cx.fillRect(x, y, tam, tam);
+          }
+        }
+        function quadro(ms) {
+          if (!visivel || calmo) { rodando = false; if (calmo) desenha(0); return; }
+          if (cena === 0) desenha(ms);
+          requestAnimationFrame(quadro);
+        }
+        function liga() {
+          if (!rodando && pontos.length) { rodando = true; requestAnimationFrame(quadro); }
+        }
+        // só gasta bateria quando a vitrine está na tela
+        new IntersectionObserver((v) => {
+          visivel = v[0].isIntersecting;
+          if (visivel) liga();
+        }).observe(sec);
+        mede(); aoRolar();
       })();
     </script>
   </body>
